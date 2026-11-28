@@ -1,0 +1,41 @@
+﻿/* Vanta mobile and tablet adaptation. */
+@media (max-width: 980px) {
+  body { overflow: auto; }
+  .app-shell { width: 100vw; height: 100dvh; margin: 0; grid-template-columns: 1fr; gap: 0; }
+  .sidebar { position: fixed; inset: 10px auto 10px 10px; width: min(330px, calc(100vw - 20px)); z-index: 12; transform: translateX(calc(-100% - 18px)); transition: transform 220ms ease; }
+  .sidebar.open { transform: translateX(0); }
+  .workspace { border-radius: 0; min-height: 100dvh; }
+  .mobile-only { display: grid; }
+  .topbar { padding-left: 12px; }
+  .profile-pill #usageStats { display: none; }
+  .model-switcher select { max-width: 38vw; }
+  .settings-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .topbar { height: auto; flex-wrap: wrap; align-items: stretch; }
+  .model-switcher, .status-pill, .profile-pill { flex: 1 1 auto; }
+  .view { padding: 12px; }
+  .chat-header, .panel-header { flex-direction: column; }
+  .chat-actions { width: 100%; }
+  .chat-actions .ghost-button { flex: 1; }
+  .prompt-dock { margin-bottom: 10px; }
+  .composer { grid-template-columns: 40px minmax(0, 1fr) 40px; }
+  .send-button { grid-column: 1 / -1; width: 100%; }
+  .bubble { max-width: 92%; }
+  .message-avatar { display: none; }
+  .image-lab { grid-template-columns: 1fr; }
+  .image-options { display: grid; grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .toast-stack { left: 12px; right: 12px; bottom: 12px; }
+}
+
+/* Narrow screens: keep the chat action row to one scrollable line so the message
+   pane keeps most of the height instead of being pushed out by wrapped buttons. */
+@media (max-width: 680px) {
+  .chat-actions { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .chat-actions .ghost-button { flex: 0 0 auto; white-space: nowrap; }
+}
+@media (max-width: 430px) {
+  .prompt-dock { display: none; }
+  .composer-hint { display: none; }
+}

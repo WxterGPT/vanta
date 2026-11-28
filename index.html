@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Vanta is a browser-native AI assistant with chat, images, voice, files, and offline UI support.">
+  <title>Vanta</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chatgpt.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <div class="drop-overlay" id="dropOverlay">
+    <div class="glass-panel drop-card"><strong>Drop files into Vanta</strong><span>Images, PDFs, text, Markdown, CSV, and JSON are added to the current chat.</span></div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar glass-panel" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark"><img src="assets/logo.svg" alt="Vanta"></div>
+        <div><h1>Vanta</h1><p>Liquid intelligence</p></div>
+      </div>
+      <button class="primary-action" id="newChatBtn" type="button"><span>+</span> New chat</button>
+      <label class="search-box" for="chatSearch"><span>⌕</span><input id="chatSearch" type="search" placeholder="Search chats"></label>
+      <div class="folder-filter" id="folderFilter" aria-label="Folders"></div>
+      <nav class="side-nav" aria-label="Main">
+        <button class="nav-item active" data-view="chat" type="button">Chats</button>
+        <button class="nav-item" data-view="gallery" type="button">Images</button>
+        <button class="nav-item" data-view="scheduled" type="button">Scheduled</button>
+        <button class="nav-item" data-view="library" type="button">Library</button>
+        <button class="nav-item" data-view="plugins" type="button">Plugins</button>
+        <button class="nav-item" data-view="explore" type="button">Explore</button>
+        <button class="nav-item" data-view="settings" type="button">Settings</button>
+      </nav>
+      <section class="side-section"><div class="section-title">Pinned</div><div class="chat-list" id="pinnedList"></div></section>
+      <section class="side-section grow"><div class="section-title">Chats</div><div class="chat-list" id="chatList"></div></section>
+      <section class="side-section"><div class="section-title">Projects</div><div class="empty-line">No projects</div></section>
+      <div class="sidebar-footer">
+        <div class="sidebar-profile"><span class="avatar" id="profileAvatar">V</span><div><strong id="profileName">Vanta</strong><span>Free plan</span></div><button class="link-button" id="editNameBtn" type="button">Edit</button></div>
+        <label class="theme-picker"><span>Theme</span><select id="themeQuickSelect" aria-label="Theme">
+          <option value="auto">Automatic</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="minecraft">Minecraft</option>
+          <option value="hacker">Hacker</option>
+        </select></label>
+        <button class="icon-text" id="commandBtn" type="button">Commands <kbd>Ctrl K</kbd></button>
+        <button class="ghost-button claim-offer" id="claimOfferBtn" type="button">Claim offer</button>
+      </div>
+    </aside>
+
+    <main class="workspace glass-panel">
+      <header class="topbar">
+        <button class="round-button mobile-only" id="sidebarToggle" type="button" aria-label="Open sidebar">☰</button>
+        <div class="model-switcher"><label for="modelSelect">Model</label><select id="modelSelect" aria-label="Model"></select></div>
+        <div class="status-pill" id="statusPill"><span></span> Ready</div>
+        <div class="profile-pill"><span id="usageStats">0 tokens • 0.0s</span><div class="avatar" id="topAvatar">V</div></div>
+      </header>
+
+      <section class="view active" id="chatView" aria-label="Chat">
+        <div class="chat-header"><div><h2 id="chatTitle">New conversation</h2><p id="chatMeta">Ask, attach, speak, generate.</p></div><div class="chat-actions"><select id="personaSelect" class="persona-select" aria-label="Assistant preset"></select><button class="ghost-button" id="shareChatBtn" type="button">Share</button><button class="ghost-button" id="renameChatBtn" type="button">Rename</button><button class="ghost-button" id="folderChatBtn" type="button">Folder</button><button class="ghost-button" id="pinChatBtn" type="button">Pin</button><button class="ghost-button" id="exportMarkdownBtn" type="button">Export MD</button><button class="ghost-button" id="regenerateBtn" type="button">Regenerate</button><button class="ghost-button danger" id="deleteChatBtn" type="button">Delete</button></div></div>
+        <div class="prompt-dock glass-inset">
+          <button class="prompt-chip" type="button" data-prompt="Explain this clearly with examples and a concise summary.">Explain</button>
+          <button class="prompt-chip" type="button" data-prompt="Review this like a senior engineer. Prioritize bugs, risks, and missing tests.">Review</button>
+          <button class="prompt-chip" type="button" data-prompt="Rewrite this to be clearer, tighter, and more polished while preserving meaning.">Rewrite</button>
+          <button class="prompt-chip" type="button" data-prompt="Create an implementation plan with milestones, risks, and validation steps.">Plan</button>
+          <button class="prompt-chip" type="button" data-prompt="Turn this into a structured table with recommendations.">Table</button>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="attachment-strip" id="attachmentStrip"></div>
+        <form class="composer" id="composer">
+          <button class="round-button" id="attachBtn" type="button" title="Attach files" aria-label="Attach files">＋</button>
+          <input id="fileInput" type="file" multiple accept="image/*,.txt,.md,.csv,.json,.pdf" hidden>
+          <textarea id="promptInput" rows="1" placeholder="Ask anything" aria-label="Message Vanta"></textarea>
+          <button class="think-button" id="thinkBtn" type="button" aria-pressed="false" title="Think before answering">Think</button>
+          <button class="round-button image-mode-button" id="imageModeBtn" type="button" title="Create an image" aria-label="Create an image"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4.5 16.5l4.6-4.3 3.4 3.1 2.8-2.6 3.9 3.6"/></svg></button>
+          <button class="round-button voice-button" id="voiceBtn" type="button" title="Push to talk" aria-label="Push to talk"><span></span></button>
+          <button class="send-button" id="sendBtn" type="submit" title="Send message" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5V5"/><path d="M6 11l6-6 6 6"/></svg></button>
+        </form>
+        <p class="composer-hint">Vanta can make mistakes. Check important info.</p>
+      </section>
+
+      <section class="view" id="galleryView" aria-label="Images">
+        <div class="panel-header"><div><h2>Create an image</h2><p>Free, no key needed. FLUX.1 schnell generates it; 6 images per 30 minutes.</p></div><button class="primary-action compact" id="generateImageBtn" type="button">Generate</button></div>
+        <div class="image-lab glass-inset"><textarea id="imagePrompt" placeholder="Describe the image you want to create"></textarea><div class="image-options"><select id="imageModelSelect"></select><select id="imageQuality"><option value="standard">Standard</option><option value="hd">HD</option><option value="ultra">Ultra</option></select></div></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
+      <section class="view" id="scheduledView" aria-label="Scheduled">
+        <div class="panel-header"><div><h2>Scheduled</h2><p>Prompts that wait for you. They stay in this browser and open in the composer when due.</p></div></div>
+        <div class="scheduled-form glass-inset"><textarea id="schedulePrompt" rows="2" placeholder="What should be ready later?"></textarea><div class="scheduled-row"><input id="scheduleTime" type="datetime-local"><button class="primary-action compact" id="addScheduleBtn" type="button">Schedule</button></div></div>
+        <div class="scheduled-list" id="scheduledList"></div>
+      </section>
+
+      <section class="view" id="libraryView" aria-label="Library">
+        <div class="panel-header"><div><h2>Library</h2><p>Every conversation in this browser.</p></div><button class="ghost-button" id="libraryImagesBtn" type="button">Open images</button></div>
+        <div class="library-list" id="libraryList"></div>
+      </section>
+
+      <section class="view" id="pluginsView" aria-label="Plugins">
+        <div class="panel-header"><div><h2>Plugins</h2><p>Optional add-ons. These are local toggles in this build, not live connections.</p></div></div>
+        <div class="plugin-toolbar"><div class="segmented" id="pluginTabs"><button type="button" data-tab="plugins" class="active">Plugins</button><button type="button" data-tab="skills">Skills</button></div><input id="pluginSearch" type="search" placeholder="Search plugins"></div>
+        <div id="pluginBody"></div>
+      </section>
+
+      <section class="view" id="exploreView" aria-label="Explore">
+        <div class="panel-header"><div><h2>Explore</h2><p>Starters for the things people ask most.</p></div></div>
+        <div class="explore-grid" id="exploreGrid"></div>
+      </section>
+
+      <section class="view" id="settingsView" aria-label="Settings">
+        <div class="panel-header"><div><h2>Settings</h2><p>Your keys and history stay in this browser.</p></div></div>
+        <div class="settings-grid">
+          <section class="settings-card"><h3>OpenRouter</h3><label>API key<input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk-or-v1-..."></label><button class="ghost-button" id="saveKeyBtn" type="button">Save key</button><p>No key needed: the site covers free chat and free image generation. Add your own only to unlock every paid model.</p></section>
+          <section class="settings-card"><h3>Profile</h3><label>Display name<input id="profileNameInput" maxlength="40" autocomplete="nickname" placeholder="Your name"></label><button class="ghost-button" id="saveProfileBtn" type="button">Save name</button><p>Just a name, no account: it is stored in this browser and shown on your messages.</p></section>
+          <section class="settings-card"><h3>Assistants</h3><p class="muted-line">Saved personas that set how replies are written. Pick one per chat from the header.</p><div class="preset-list" id="presetList"></div><label>Name<input id="presetName" maxlength="40" placeholder="Code reviewer"></label><label>Instructions<textarea id="presetPrompt" rows="3" placeholder="Review code like a senior engineer. Prioritise bugs, risks and missing tests."></textarea></label><button class="ghost-button" id="addPresetBtn" type="button">Add assistant</button></section>
+          <section class="settings-card"><h3>Assistant</h3><label>System prompt<textarea id="systemPromptInput" rows="4" placeholder="Tell Vanta how to behave"></textarea></label><label>Temperature <span id="temperatureValue">0.7</span><input id="temperatureInput" type="range" min="0" max="1.5" step="0.1"></label></section>
+          <section class="settings-card"><h3>Appearance</h3><label>Accent<div class="swatches" id="accentSwatches"><button type="button" data-accent="#1976ff" style="--sw:#1976ff" aria-label="Blue accent"></button><button type="button" data-accent="#00b37e" style="--sw:#00b37e" aria-label="Green accent"></button><button type="button" data-accent="#9b5cff" style="--sw:#9b5cff" aria-label="Purple accent"></button><button type="button" data-accent="#f0a020" style="--sw:#f0a020" aria-label="Amber accent"></button><button type="button" data-accent="#ff5f56" style="--sw:#ff5f56" aria-label="Red accent"></button></div></label><label>Background<input id="bgColorInput" type="color" value="#ffffff"></label><label>Text<input id="fgColorInput" type="color" value="#101828"></label><button class="ghost-button" id="resetAppearanceBtn" type="button">Reset appearance</button></section>
+          <section class="settings-card"><h3>Experience</h3><label>Theme<select id="themeSelect"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option><option value="minecraft">Minecraft</option><option value="hacker">Hacker</option></select></label><label>Voice<select id="voiceSelect"></select></label><label><input id="voiceAutoSpeak" type="checkbox"> Speak assistant replies</label></section>
+          <section class="settings-card"><h3>More options</h3><label><input id="enterToSend" type="checkbox"> Enter sends the message</label><label><input id="showTimestamps" type="checkbox"> Show message timestamps</label><button class="ghost-button" id="installAppBtn" type="button" hidden>Install app</button><button class="ghost-button" id="clearGalleryBtn" type="button">Clear images</button></section>
+          <section class="settings-card"><h3>Data</h3><button class="ghost-button" id="exportBtn" type="button">Export JSON</button><button class="ghost-button" id="importBtn" type="button">Import JSON</button><input id="importInput" type="file" accept="application/json" hidden><button class="ghost-button danger" id="clearDataBtn" type="button">Clear history</button></section>
+          <section class="settings-card"><h3>Shortcuts</h3><p><kbd>Enter</kbd> send message</p><p><kbd>Shift Enter</kbd> new line</p><p><kbd>Ctrl K</kbd> command palette</p><p><kbd>Ctrl /</kbd> focus composer</p><p><kbd>Ctrl N</kbd> new chat</p><p><kbd>Esc</kbd> close overlays</p></section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal glass-panel ask-name" id="nameDialog">
+    <form id="nameForm" method="dialog">
+      <h2>What should we call you?</h2>
+      <p>A display name only — no account, no password. It stays in this browser.</p>
+      <input id="nameInput" maxlength="40" autocomplete="nickname" placeholder="Your name">
+      <div class="name-actions"><button class="ghost-button" id="skipNameBtn" type="button">Skip</button><button class="primary-action" id="saveNameBtn" type="submit">Continue</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal glass-panel" id="commandPalette"><label class="command-input"><span>⌘</span><input id="commandInput" placeholder="Search commands and chats"></label><div class="command-list" id="commandList"></div></dialog>
+  <dialog class="modal glass-panel image-modal" id="imageModal"><button class="round-button modal-close" id="imageModalClose" type="button">×</button><img id="imagePreview" alt="Generated preview"><p id="imagePreviewPrompt"></p></dialog>
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/highlight.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

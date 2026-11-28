@@ -1,0 +1,14 @@
+﻿/* Vanta final style layer: browser polish, dark-mode refinements, and print/offline details. */
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 32%, transparent); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+[data-theme="dark"] .message.user .bubble { color: white; }
+[data-theme="dark"] .nav-item.active, [data-theme="dark"] .chat-item.active { background: rgba(255,255,255,0.12); }
+[data-theme="dark"] .code-wrap pre { background: rgba(3, 7, 18, .96); }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #93c5fd; }
+.hljs-string, .hljs-title, .hljs-name { color: #86efac; }
+.hljs-number, .hljs-literal { color: #fca5a5; }
+.hljs-comment { color: #94a3b8; }
+.hidden { display: none !important; }
+@media print { .sidebar, .topbar, .composer, .attachment-strip, .aurora, .noise { display: none !important; } body { overflow: visible; background: white; } .app-shell, .workspace, .view { display: block; width: auto; height: auto; margin: 0; box-shadow: none; border: 0; } }

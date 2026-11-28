@@ -1,0 +1,424 @@
+/* Vanta theme layer: Minecraft and Hacker appearance packs.
+   Loaded after chatgpt.css, these two themes restyle the same markup with
+   blocky pixel surfaces and a green terminal look, including animated
+   backgrounds supplied by js/effects.js. */
+
+/* ---------------- Minecraft ---------------- */
+
+[data-theme="minecraft"] {
+  --bg: #6aa84f;
+  --bg-sidebar: #c9a26b;
+  --bubble-user: #e9d7a4;
+  --hover: rgba(63, 45, 29, 0.14);
+  --active: rgba(63, 45, 29, 0.24);
+  --text: #2b1d10;
+  --muted: #5b452c;
+  --line: #3f2d1d;
+  --accent: #3f7a1f;
+  --accent-2: #3f7a1f;
+  --danger: #a3261b;
+  --success: #2f6b18;
+  --mc-panel: #f3e2b8;
+  --mc-wood: #c9a26b;
+  --mc-green: #5a9c33;
+  color-scheme: light;
+}
+
+[data-theme="minecraft"] body {
+  background-color: #6aa84f;
+  background-image:
+    linear-gradient(45deg, rgba(0, 0, 0, 0.07) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.07) 75%),
+    linear-gradient(45deg, rgba(0, 0, 0, 0.07) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.07) 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+[data-theme="minecraft"] .glass-panel,
+[data-theme="minecraft"] .modal {
+  background: var(--mc-panel);
+  border: 4px solid var(--line);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="minecraft"] .sidebar {
+  background-color: var(--mc-wood);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 24px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.14));
+  border-right: 4px solid var(--line);
+}
+
+[data-theme="minecraft"] .workspace {
+  background-color: var(--mc-panel);
+  background-image:
+    linear-gradient(rgba(63, 45, 29, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(63, 45, 29, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+[data-theme="minecraft"] button,
+[data-theme="minecraft"] .ghost-button,
+[data-theme="minecraft"] .primary-action,
+[data-theme="minecraft"] .nav-item,
+[data-theme="minecraft"] .icon-text,
+[data-theme="minecraft"] .prompt-chip,
+[data-theme="minecraft"] .folder-filter button,
+[data-theme="minecraft"] .chat-item,
+[data-theme="minecraft"] .card-actions button {
+  border: 3px solid var(--line);
+  border-radius: 0;
+  background: #e8d3a4;
+  color: var(--text);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.16), inset 3px 3px 0 rgba(255, 255, 255, 0.5);
+  transform: none;
+}
+
+[data-theme="minecraft"] button:hover,
+[data-theme="minecraft"] .chat-item:hover {
+  background: #f2e2b6;
+  transform: none;
+}
+
+[data-theme="minecraft"] .primary-action {
+  background: var(--mc-green);
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="minecraft"] .nav-item.active,
+[data-theme="minecraft"] .chat-item.active,
+[data-theme="minecraft"] .folder-filter button.active,
+[data-theme="minecraft"] .prompt-chip:hover {
+  background: var(--mc-green);
+  color: #ffffff;
+  border-color: var(--line);
+}
+
+[data-theme="minecraft"] .search-box {
+  background: #f8ecc9;
+  border: 3px solid var(--line);
+  border-radius: 0;
+  color: var(--muted);
+}
+
+[data-theme="minecraft"] .model-switcher,
+[data-theme="minecraft"] .status-pill,
+[data-theme="minecraft"] .profile-pill,
+[data-theme="minecraft"] .command-input {
+  background: #e8d3a4;
+  border: 3px solid var(--line);
+  border-radius: 0;
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.14), inset 3px 3px 0 rgba(255, 255, 255, 0.4);
+}
+[data-theme="minecraft"] .model-switcher select { color: var(--text); font-family: inherit; }
+[data-theme="minecraft"] .profile-pill .avatar { background: var(--mc-green); color: #ffffff; border-radius: 0; border: 2px solid var(--line); }
+
+[data-theme="minecraft"] .brand-row h1,
+[data-theme="minecraft"] .chat-home h1,
+[data-theme="minecraft"] .panel-header h2,
+[data-theme="minecraft"] .chat-header h2 {
+  font-family: "Press Start 2P", ui-monospace, monospace;
+  letter-spacing: 0;
+}
+
+[data-theme="minecraft"] .brand-row h1 { font-size: 11px; line-height: 1.5; }
+[data-theme="minecraft"] .chat-home h1 { font-size: clamp(15px, 2.3vw, 21px); line-height: 1.8; text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.55); }
+[data-theme="minecraft"] .section-title { color: var(--line); font-weight: 700; }
+
+[data-theme="minecraft"] .topbar { border-bottom: 3px solid rgba(63, 45, 29, 0.45); }
+[data-theme="minecraft"] .brand-mark { background: transparent; border-radius: 0; }
+
+[data-theme="minecraft"] .bubble,
+[data-theme="minecraft"] .bubble p { font-size: 15px; }
+[data-theme="minecraft"] .message.user .bubble {
+  background: var(--bubble-user);
+  color: var(--text);
+  border: 3px solid var(--line);
+  border-radius: 0;
+  padding: 10px 14px;
+}
+[data-theme="minecraft"] .bubble a { color: var(--accent); text-decoration: underline; }
+[data-theme="minecraft"] .bubble th,
+[data-theme="minecraft"] .bubble td { border: 2px solid var(--line); }
+
+[data-theme="minecraft"] .composer {
+  background: #fbf1d4;
+  border: 3px solid var(--line);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+}
+[data-theme="minecraft"] .composer:focus-within { border-color: var(--mc-green); }
+[data-theme="minecraft"] #promptInput,
+[data-theme="minecraft"] #imagePrompt { border: 0; background: transparent; }
+
+[data-theme="minecraft"] .send-button {
+  background: var(--mc-green);
+  color: #ffffff;
+  border: 3px solid var(--line);
+  border-radius: 0;
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.22), inset 3px 3px 0 rgba(255, 255, 255, 0.35);
+}
+[data-theme="minecraft"] .send-button:disabled { background: #c3b48f; color: #6d5c3f; }
+
+[data-theme="minecraft"] input,
+[data-theme="minecraft"] select,
+[data-theme="minecraft"] textarea {
+  background: #fdf6e3;
+  border: 2px solid var(--line);
+  border-radius: 0;
+  color: var(--text);
+}
+[data-theme="minecraft"] select option { background: #fdf6e3; color: var(--text); }
+
+[data-theme="minecraft"] .settings-card,
+[data-theme="minecraft"] .image-card {
+  background: #f8ecc9;
+  border: 3px solid var(--line);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.18);
+}
+
+[data-theme="minecraft"] .code-wrap pre {
+  background: #1d2a12;
+  color: #dcffb8;
+  border: 3px solid var(--line);
+  border-radius: 0;
+}
+
+[data-theme="minecraft"] .msg-actions button {
+  border-radius: 0;
+  border: 2px solid transparent;
+}
+[data-theme="minecraft"] .msg-actions button:hover { border-color: var(--line); background: #f2e2b6; }
+[data-theme="minecraft"] .msg-actions button.active { background: var(--mc-green); color: #ffffff; }
+
+[data-theme="minecraft"] .toast {
+  background: #3f2d1d;
+  color: #ffffff;
+  border: 3px solid #24170c;
+  border-radius: 0;
+}
+
+[data-theme="minecraft"] kbd {
+  background: #fdf6e3;
+  border: 2px solid var(--line);
+  border-radius: 0;
+}
+
+[data-theme="minecraft"] .sidebar-profile .avatar {
+  background: var(--mc-green);
+  color: #ffffff;
+  border: 3px solid var(--line);
+  border-radius: 0;
+}
+
+[data-theme="minecraft"] ::-webkit-scrollbar-thumb { background: rgba(63, 45, 29, 0.55); }
+
+/* ---------------- Hacker ---------------- */
+
+[data-theme="hacker"] {
+  --bg: #040a06;
+  --bg-sidebar: #050d08;
+  --bubble-user: rgba(0, 255, 136, 0.08);
+  --hover: rgba(0, 255, 136, 0.1);
+  --active: rgba(0, 255, 136, 0.18);
+  --text: #8ef7b6;
+  --muted: #46a56e;
+  --line: rgba(0, 255, 136, 0.26);
+  --accent: #00ff88;
+  --accent-2: #00ff88;
+  --danger: #ff5f56;
+  --success: #00ff88;
+  color-scheme: dark;
+}
+
+[data-theme="hacker"] body {
+  background: #040a06;
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="hacker"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 255, 136, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 136, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+[data-theme="hacker"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.22) 2px 4px);
+  opacity: 0.7;
+}
+
+#matrixRain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: none;
+  opacity: 0.85;
+}
+[data-theme="hacker"] #matrixRain { display: block; }
+
+[data-theme="hacker"] .glass-panel,
+[data-theme="hacker"] .modal {
+  background: rgba(4, 12, 7, 0.74);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: inset 0 0 40px rgba(0, 255, 136, 0.06);
+}
+
+[data-theme="hacker"] .sidebar { background: rgba(3, 10, 6, 0.74); border-right: 1px solid var(--line); }
+[data-theme="hacker"] .workspace { background: rgba(4, 12, 7, 0.64); }
+
+[data-theme="hacker"] .brand-row h1,
+[data-theme="hacker"] .chat-home h1,
+[data-theme="hacker"] .panel-header h2,
+[data-theme="hacker"] .chat-header h2 { text-transform: uppercase; letter-spacing: 0.08em; }
+
+[data-theme="hacker"] .chat-home h1::before { content: "> "; color: var(--accent); }
+[data-theme="hacker"] .bubble { text-shadow: 0 0 10px rgba(0, 255, 136, 0.35); }
+
+[data-theme="hacker"] .topbar { border-bottom: 1px solid var(--line); }
+[data-theme="hacker"] .section-title { color: var(--muted); letter-spacing: 0.14em; }
+
+[data-theme="hacker"] .primary-action {
+  background: var(--accent);
+  color: #01130a;
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.4);
+}
+
+[data-theme="hacker"] .nav-item,
+[data-theme="hacker"] .icon-text,
+[data-theme="hacker"] .ghost-button,
+[data-theme="hacker"] .prompt-chip,
+[data-theme="hacker"] .folder-filter button,
+[data-theme="hacker"] .chat-item {
+  border-radius: 2px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text);
+  box-shadow: none;
+}
+[data-theme="hacker"] .nav-item:hover,
+[data-theme="hacker"] .icon-text:hover,
+[data-theme="hacker"] .chat-item:hover,
+[data-theme="hacker"] .ghost-button:hover { background: var(--hover); color: var(--accent); }
+[data-theme="hacker"] .nav-item.active,
+[data-theme="hacker"] .chat-item.active,
+[data-theme="hacker"] .folder-filter button.active,
+[data-theme="hacker"] .prompt-chip:hover {
+  background: var(--active);
+  border-color: var(--line);
+  color: var(--accent);
+}
+
+[data-theme="hacker"] .search-box {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+[data-theme="hacker"] .model-switcher,
+[data-theme="hacker"] .status-pill,
+[data-theme="hacker"] .profile-pill,
+[data-theme="hacker"] .command-input {
+  background: rgba(0, 20, 10, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: none;
+}
+[data-theme="hacker"] .model-switcher select {
+  color: var(--accent);
+  font-family: inherit;
+  text-shadow: 0 0 8px rgba(0, 255, 136, 0.4);
+}
+[data-theme="hacker"] .profile-pill .avatar { background: var(--accent); color: #01130a; border-radius: 2px; }
+
+[data-theme="hacker"] .message.user .bubble {
+  background: var(--bubble-user);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--text);
+}
+
+[data-theme="hacker"] .composer {
+  background: rgba(0, 16, 8, 0.8);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.22);
+}
+[data-theme="hacker"] .send-button {
+  background: var(--accent);
+  color: #01130a;
+  border-radius: 2px;
+  box-shadow: 0 0 14px rgba(0, 255, 136, 0.5);
+}
+[data-theme="hacker"] .send-button:disabled { background: rgba(0, 255, 136, 0.16); color: var(--muted); }
+
+[data-theme="hacker"] input,
+[data-theme="hacker"] select,
+[data-theme="hacker"] textarea {
+  background: rgba(0, 20, 10, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  color: var(--text);
+}
+[data-theme="hacker"] select option { background: #050d08; color: var(--text); }
+
+[data-theme="hacker"] .settings-card,
+[data-theme="hacker"] .image-card {
+  background: rgba(0, 16, 8, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+[data-theme="hacker"] .code-wrap pre {
+  background: #020905;
+  color: #b8ffd6;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+[data-theme="hacker"] .msg-actions button { border-radius: 2px; }
+[data-theme="hacker"] .msg-actions button:hover { background: var(--hover); color: var(--accent); }
+[data-theme="hacker"] .msg-actions button.active { background: var(--active); color: var(--accent); }
+
+[data-theme="hacker"] .toast {
+  background: #04140a;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.35);
+}
+
+[data-theme="hacker"] kbd { background: transparent; border: 1px solid var(--line); border-radius: 2px; color: var(--muted); }
+
+[data-theme="hacker"] .sidebar-profile .avatar {
+  background: var(--accent);
+  color: #01130a;
+  border-radius: 2px;
+}
+
+[data-theme="hacker"] ::selection { background: rgba(0, 255, 136, 0.35); color: #01130a; }
+[data-theme="hacker"] ::-webkit-scrollbar-thumb { background: rgba(0, 255, 136, 0.4); }
+
+@media (prefers-reduced-motion: reduce) {
+  #matrixRain { display: none !important; }
+}

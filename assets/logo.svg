@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Vanta logo">
+  <defs>
+    <linearGradient id="g" x1="10" y1="12" x2="116" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4fc3ff"/>
+      <stop offset="0.48" stop-color="#8b5cff"/>
+      <stop offset="1" stop-color="#80f2c2"/>
+    </linearGradient>
+    <filter id="s" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1f3156" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <rect x="10" y="10" width="108" height="108" rx="30" fill="#0c1017" filter="url(#s)"/>
+  <path d="M33 36l31 57 31-57" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="31" r="6" fill="url(#g)"/>
+</svg>
